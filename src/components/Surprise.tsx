@@ -219,31 +219,14 @@ export function Surprise({ onReplay }: SurpriseProps) {
         </section>
 
         {/* 🌹 GROWING LOVE GRID SECTION */}
-        <section className="max-w-6xl mx-auto px-4 py-10 md:py-20 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-pink-50/10 to-transparent pointer-events-none -z-10" />
-
-          <motion.div
+        <section className="max-w-6xl mx-auto px-4 py-6 md:py-10">
+          <motion.h2
             variants={itemVariants}
-            className="text-center mb-10 md:mb-16 space-y-3"
+            className="text-lg md:text-2xl font-semibold text-center mb-4 md:mb-8 font-heading text-neutral-800"
           >
-            <h2 className="text-2xl md:text-4xl font-bold font-heading text-neutral-900 tracking-tight">
-              Growing Love <span className="text-primary italic">Gallery</span>{" "}
-              💖
-            </h2>
-            <div className="h-1 w-12 bg-primary/20 rounded-full mx-auto" />
-            <p className="text-neutral-500 text-sm md:text-base max-w-lg mx-auto font-medium">
-              A collection of our most cherished moments, frozen in time and
-              growing in love every single day.
-            </p>
-          </motion.div>
-
-          <div className="relative">
-            {/* Decorative background glow */}
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-pink-100/50 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
-            <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-rose-100/50 rounded-full blur-3xl opacity-50 -z-10 animate-pulse delay-700" />
-
-            <MemoryGrid photos={shuffledPhotos} isLoading={isLoading} />
-          </div>
+            Growing Love Gallery 💖
+          </motion.h2>
+          <MemoryGrid photos={shuffledPhotos} isLoading={isLoading} />
         </section>
 
         {/* INTERACTIVE GRID - 2 Columns */}
