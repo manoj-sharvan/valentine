@@ -26,8 +26,6 @@ export function GrowingLoveCard() {
 function StoryCard() {
   const [years, setYears] = useState("0.00");
   const [isLiked, setIsLiked] = useState(false);
-  const [bloom, setBloom] = useState(false);
-  const [isHolding, setIsHolding] = useState(false);
   const [showHeartBurst, setShowHeartBurst] = useState(false);
   const lastTapRef = useRef<number>(0);
 
@@ -64,18 +62,19 @@ function StoryCard() {
       setTimeout(() => setShowHeartBurst(false), 1000);
     } else {
       // Single Tap
-      setBloom((prev) => !prev);
+      // Single Tap
+      // setBloom((prev) => !prev); // specific interaction removed for video
     }
     lastTapRef.current = now;
   };
 
   const handlePointerDown = () => {
-    setIsHolding(true);
+    // setIsHolding(true);
     scale.set(0.96);
   };
 
   const handlePointerUp = () => {
-    setIsHolding(false);
+    // setIsHolding(false);
     scale.set(1);
   };
 
@@ -169,8 +168,17 @@ function StoryCard() {
           )}
         </AnimatePresence>
 
-        {/* The Rose */}
-        <RoseBloom bloom={bloom} isHolding={isHolding} />
+        {/* The Rose Video */}
+        <div className="relative z-10 flex justify-center items-center">
+          <video
+            src="/music/Rose_Blooming_Animation_Generation.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-[200px] sm:w-[280px] md:w-[320px] h-auto object-contain drop-shadow-2xl mix-blend-multiply"
+          />
+        </div>
       </div>
 
       {/* --- BOTTOM INTERACTION & NARRATIVE --- */}
@@ -238,281 +246,6 @@ function StoryCard() {
           </div>
         </div>
       </div>
-    </motion.div>
-  );
-}
-
-/* 🌸 ROSE COMPONENT - Physics & Botanical Reality */
-function RoseBloom({
-  bloom,
-  isHolding,
-}: {
-  bloom: boolean;
-  isHolding: boolean;
-}) {
-  // Realistic petal animation
-  const petalVariants = {
-    closed: { scale: 0.9, rotate: 0, opacity: 0.9, y: 0 },
-    bloom: (custom: number) => ({
-      scale: 1,
-      rotate: custom * 1.5, // Subtle organic rotation
-      opacity: 1,
-      y: -2,
-      transition: {
-        duration: 1.8,
-        delay: custom * 0.08,
-        ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number], // Spring-like ease
-      },
-    }),
-  };
-
-  return (
-    <motion.div
-      className="relative z-10"
-      animate={{
-        scale: isHolding ? 0.95 : 1,
-        filter: isHolding ? "blur(2px)" : "blur(0px)",
-      }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-    >
-      <motion.svg
-        viewBox="0 0 200 350"
-        className="w-[200px] sm:w-[280px] md:w-[320px] h-auto drop-shadow-2xl overflow-visible"
-        preserveAspectRatio="xMidYMid meet"
-        animate={{
-          y: bloom ? [0, -8, 0] : 0,
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      >
-        <defs>
-          <linearGradient id="stemGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#064e3b" />
-            <stop offset="30%" stopColor="#15803d" />
-            <stop offset="60%" stopColor="#166534" />
-            <stop offset="100%" stopColor="#064e3b" />
-          </linearGradient>
-
-          <linearGradient id="leafGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#22c55e" />
-            <stop offset="100%" stopColor="#14532d" />
-          </linearGradient>
-
-          {/* Deep Crimson (Outer Petals) */}
-          <radialGradient id="gradOuter" cx="50%" cy="20%" r="90%">
-            <stop offset="10%" stopColor="#be123c" />
-            <stop offset="90%" stopColor="#4c0519" />
-          </radialGradient>
-
-          {/* Rich Rose Red (Middle Petals) */}
-          <radialGradient id="gradMiddle" cx="50%" cy="30%" r="80%">
-            <stop offset="0%" stopColor="#f43f5e" />
-            <stop offset="100%" stopColor="#9f1239" />
-          </radialGradient>
-
-          {/* Soft Pink Center (Inner Petals) */}
-          <radialGradient id="gradInner" cx="50%" cy="40%" r="60%">
-            <stop offset="10%" stopColor="#fecdd3" />
-            <stop offset="95%" stopColor="#e11d48" />
-          </radialGradient>
-
-          {/* Texture & Depth Filter */}
-          <filter id="petalShadow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
-            <feOffset dx="0" dy="2" result="offsetblur" />
-            <feComponentTransfer>
-              <feFuncA type="linear" slope="0.3" />
-            </feComponentTransfer>
-            <feMerge>
-              <feMergeNode />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        {/* --- STEM & LEAVES (Base Layer) --- */}
-        <motion.g
-          initial={{ opacity: 0, pathLength: 0 }}
-          animate={{ opacity: 1, pathLength: 1 }}
-          transition={{ duration: 1.5 }}
-        >
-          {/* Main Stem - slightly curved, organic */}
-          <path
-            d="M 100 350 C 108 300, 92 200, 100 145"
-            fill="none"
-            stroke="url(#stemGradient)"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-
-          {/* Thorny Bits */}
-          <path d="M 102 280 L 108 276 L 102 272 Z" fill="#3f0f0f" />
-          <path d="M 97 210 L 91 206 L 97 202 Z" fill="#3f0f0f" />
-
-          {/* Left Leaf - Realistic serrated shape illusion via multiple curves */}
-          <motion.path
-            d="M 100 240 Q 90 238, 70 230 C 50 220, 40 200, 35 220 C 30 235, 50 250, 98 245"
-            fill="url(#leafGradient)"
-            stroke="#14532d"
-            strokeWidth="0.5"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.5 }}
-            style={{ originX: 1, originY: 0.5 }}
-          />
-
-          {/* Right Leaf */}
-          <motion.path
-            d="M 100 280 Q 110 278, 140 265 C 160 255, 170 235, 160 255 C 150 275, 130 290, 102 285"
-            fill="url(#leafGradient)"
-            stroke="#14532d"
-            strokeWidth="0.5"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.7 }}
-            style={{ originX: 0, originY: 0.5 }}
-          />
-        </motion.g>
-
-        {/* --- BLOOM GROUP (Centered at 100, 110) --- */}
-        <g transform="translate(100, 110)">
-          {/* Update Sepals (little green leaves under bloom) */}
-          <g>
-            <path
-              d="M -5 35 C -10 50, -20 55, -25 65 L 0 40 Z"
-              fill="#15803d"
-            />
-            <path d="M 5 35 C 10 50, 20 55, 25 65 L 0 40 Z" fill="#15803d" />
-            <path d="M 0 35 L 0 50" stroke="#14532d" strokeWidth="4" />
-          </g>
-
-          {/* 
-              PETAL LAYERS: 
-              Back -> Outer -> Middle -> Inner -> Center 
-          */}
-          <motion.g animate={bloom ? "bloom" : "closed"}>
-            {/* LAYER 1: Deep Back Petals (Foundation) */}
-            <motion.path
-              custom={-1}
-              variants={petalVariants}
-              // Top-left back
-              d="M -45 -15 C -55 -45, -25 -75, 0 -65 C 25 -75, 55 -45, 45 -15 C 35 5, -35 5, -45 -15"
-              fill="url(#gradOuter)"
-              filter="url(#petalShadow)"
-            />
-
-            {/* LAYER 2: Wide Outer Petals (Drooping/Wide) */}
-            <motion.path
-              custom={1}
-              variants={petalVariants}
-              // Bottom Wide
-              d="M -40 25 C -55 35, -20 65, 0 60 C 20 65, 55 35, 40 25 C 30 10, -30 10, -40 25"
-              fill="url(#gradOuter)"
-              filter="url(#petalShadow)"
-            />
-            <motion.path
-              custom={-2}
-              variants={petalVariants}
-              // Side Left
-              d="M -25 10 C -65 20, -75 -20, -45 -45 C -35 -35, -15 0, -25 10"
-              fill="url(#gradOuter)"
-              filter="url(#petalShadow)"
-            />
-            <motion.path
-              custom={2}
-              variants={petalVariants}
-              // Side Right
-              d="M 25 10 C 65 20, 75 -20, 45 -45 C 35 -35, 15 0, 25 10"
-              fill="url(#gradOuter)"
-              filter="url(#petalShadow)"
-            />
-
-            {/* LAYER 3: Middle Petals (Rich color, forming the cup) */}
-            <motion.path
-              custom={-3}
-              variants={petalVariants}
-              // Left Mid
-              d="M -15 25 C -45 15, -40 -30, -10 -45 C 0 -35, 10 20, -15 25"
-              fill="url(#gradMiddle)"
-              filter="url(#petalShadow)"
-            />
-            <motion.path
-              custom={3}
-              variants={petalVariants}
-              // Right Mid
-              d="M 15 25 C 45 15, 40 -30, 10 -45 C 0 -35, -10 20, 15 25"
-              fill="url(#gradMiddle)"
-              stroke="#9f1239"
-              strokeWidth="0.5"
-            />
-            <motion.path
-              custom={0}
-              variants={petalVariants}
-              // Front Center Low
-              d="M -20 15 Q 0 45, 20 15 Q 10 -10, -20 15"
-              fill="url(#gradMiddle)"
-            />
-
-            {/* LAYER 4: Inner Petals (Tight center) */}
-            <motion.path
-              custom={4}
-              variants={petalVariants}
-              d="M -12 -5 C -25 10, 0 20, 12 -5 C 10 -20, -10 -20, -12 -5"
-              fill="url(#gradInner)"
-            />
-            <motion.path
-              custom={-4}
-              variants={petalVariants}
-              d="M 0 -10 C -15 -5, -10 15, 0 10 C 10 15, 15 -5, 0 -10"
-              fill="url(#gradInner)"
-              opacity="0.9"
-            />
-
-            {/* LAYER 5: The Spiral (Center Heart) */}
-            <g transform="translate(0, -5)">
-              {/* Spiral lines */}
-              <path
-                d="M 2 2 Q 5 5, 0 8 Q -5 5, -2 0 Q 0 -5, 4 -2"
-                fill="none"
-                stroke="#be123c"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                opacity="0.7"
-              />
-              <path
-                d="M -1 1 Q -4 4, 1 6"
-                fill="none"
-                stroke="#be123c"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                opacity="0.7"
-              />
-            </g>
-          </motion.g>
-        </g>
-      </motion.svg>
-
-      {/* Bloom Hint / Pulse */}
-      <AnimatePresence>
-        {!bloom && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, scale: [1, 1.2, 1] }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          >
-            <Sparkles className="w-8 h-8 text-rose-300 opacity-60" />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.div>
   );
 }
