@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Share2, Camera, RotateCcw, Heart } from "lucide-react";
@@ -9,7 +9,6 @@ import { PhotoFrame } from "./viral/PhotoFrame";
 import { ScratchCard } from "./viral/ScratchCard";
 import { MemoryReel } from "./viral/MemoryReel";
 import { Rose } from "./viral/Rose";
-import { MemorySlider } from "./viral/MemorySlider";
 import { MemoryGrid } from "./viral/MemoryGrid";
 import LoveJourney from "./viral/LoveJourney";
 import {
@@ -50,6 +49,10 @@ const itemVariants: Variants = {
 export function Surprise({ onReplay }: SurpriseProps) {
   const [photos, setPhotos] = useState<InstagramPhoto[]>(fallbackPhotos);
   const [isLoading, setIsLoading] = useState(true);
+
+  const shuffledPhotos = useMemo(() => {
+    return [...photos].sort(() => Math.random() - 0.5);
+  }, [photos]);
 
   useEffect(() => {
     const fetchPhotos = async () => {
@@ -216,14 +219,31 @@ export function Surprise({ onReplay }: SurpriseProps) {
         </section>
 
         {/* 🌹 GROWING LOVE GRID SECTION */}
-        <section className="max-w-6xl mx-auto px-4 py-6 md:py-10">
-          <motion.h2
+        <section className="max-w-6xl mx-auto px-4 py-10 md:py-20 relative">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-pink-50/10 to-transparent pointer-events-none -z-10" />
+
+          <motion.div
             variants={itemVariants}
-            className="text-lg md:text-2xl font-semibold text-center mb-4 md:mb-8 font-heading text-neutral-800"
+            className="text-center mb-10 md:mb-16 space-y-3"
           >
-            Growing Love Gallery 💖
-          </motion.h2>
-          <MemoryGrid photos={photos} isLoading={isLoading} />
+            <h2 className="text-2xl md:text-4xl font-bold font-heading text-neutral-900 tracking-tight">
+              Growing Love <span className="text-primary italic">Gallery</span>{" "}
+              💖
+            </h2>
+            <div className="h-1 w-12 bg-primary/20 rounded-full mx-auto" />
+            <p className="text-neutral-500 text-sm md:text-base max-w-lg mx-auto font-medium">
+              A collection of our most cherished moments, frozen in time and
+              growing in love every single day.
+            </p>
+          </motion.div>
+
+          <div className="relative">
+            {/* Decorative background glow */}
+            <div className="absolute -top-20 -left-20 w-64 h-64 bg-pink-100/50 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
+            <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-rose-100/50 rounded-full blur-3xl opacity-50 -z-10 animate-pulse delay-700" />
+
+            <MemoryGrid photos={shuffledPhotos} isLoading={isLoading} />
+          </div>
         </section>
 
         {/* INTERACTIVE GRID - 2 Columns */}

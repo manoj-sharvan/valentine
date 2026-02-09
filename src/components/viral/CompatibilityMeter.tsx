@@ -35,47 +35,47 @@ export function CompatibilityMeter() {
 
   return (
     <div className="flex flex-col items-center w-full max-w-md mx-auto">
-      <div className="flex flex-col gap-4 w-full mb-6">
+      <div className="flex flex-col gap-3 w-full mb-4">
         <input
-          placeholder="First Name"
+          placeholder="Her Name"
           value={name1}
           onChange={(e) => setName1(e.target.value)}
-          className="bg-white/50 border border-white/40 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-rose-200 placeholder-gray-400 text-gray-700 shadow-inner"
+          className="bg-zinc-50/50 border border-pink-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose-200 placeholder-gray-400 text-sm text-gray-700 transition-all font-medium"
         />
 
         <div className="flex justify-center -my-2 z-10">
-          <div className="bg-white rounded-full p-2 shadow-sm text-rose-400">
-            <Heart size={20} fill="currentColor" />
+          <div className="bg-white rounded-full p-2 shadow-sm text-rose-400 border border-pink-50">
+            <Heart size={16} fill="currentColor" />
           </div>
         </div>
 
         <input
-          placeholder="Second Name"
+          placeholder="His Name"
           value={name2}
           onChange={(e) => setName2(e.target.value)}
-          className="bg-white/50 border border-white/40 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-rose-200 placeholder-gray-400 text-gray-700 shadow-inner"
+          className="bg-zinc-50/50 border border-pink-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose-200 placeholder-gray-400 text-sm text-gray-700 transition-all font-medium"
         />
       </div>
 
       <button
         onClick={calculate}
         disabled={!name1 || !name2}
-        className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn-primary w-full py-2.5 text-xs uppercase tracking-[0.1em] font-bold"
       >
-        Calculate Percentage
+        Check Love Compatibility
       </button>
 
       <AnimatePresence>
         {result !== null && (
           <motion.div
-            initial={{ scale: 0.5, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="mt-8 text-center"
+            initial={{ scale: 0.8, opacity: 0, y: 10 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            className="mt-6 text-center"
           >
-            <div className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-rose-500 to-purple-600 font-display">
+            <div className="text-5xl font-black text-gradient font-heading tracking-tighter">
               {result}%
             </div>
-            <p className="text-rose-500 font-medium mt-2">
+            <p className="text-rose-500 font-bold text-xs uppercase tracking-widest mt-1">
               {result > 95 ? "A Perfect Match! 🔥" : "Made for each other! 😍"}
             </p>
           </motion.div>

@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, MapPin, Calendar, Share2, RotateCcw } from "lucide-react";
+import { Heart, MapPin, Calendar, Share2 } from "lucide-react";
 import Image from "next/image";
 import { type InstagramPhoto } from "@/lib/instagram";
 import { cn } from "@/lib/cn";
@@ -139,11 +139,6 @@ export default function LoveJourney({ initialPhotos }: LoveJourneyProps) {
                       {index + 1} / {initialPhotos.length}
                     </div>
                   </div>
-                </div>
-
-                {/* Decorative Pink Glow */}
-                <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Heart size={48} className="text-white/10 rotate-12" />
                 </div>
               </div>
             </motion.div>

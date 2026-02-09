@@ -107,22 +107,25 @@ export function ScratchCard() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-xs h-40 mx-auto rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow select-none">
-      {/* Underlying Content */}
-      <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-50 flex flex-col items-center justify-center text-center p-4 border-2 border-rose-200">
-        <p className="font-bold text-rose-500 font-display text-2xl mb-1">
-          Forever & Always
-        </p>
-        <p className="text-gray-500 text-xs tracking-widest uppercase">
-          Valid Until: Eternity
-        </p>
+    <div className="relative w-full aspect-video mx-auto rounded-xl overflow-hidden shadow-sm border border-pink-100 select-none">
+      {/* Underlying Content (Scrapbook Style) */}
+      <div className="absolute inset-0 bg-pink-50 flex flex-col items-center justify-center text-center p-4">
+        <div className="bg-white/60 backdrop-blur-sm p-4 rounded-lg border border-white/50 shadow-sm rotate-1">
+          <p className="font-bold text-rose-500 font-heading text-xl md:text-2xl mb-1">
+            Forever Yours ❤️
+          </p>
+          <div className="h-px w-24 bg-pink-100 mx-auto my-2" />
+          <p className="text-gray-500 text-[10px] tracking-[0.2em] uppercase font-bold">
+            Valid Until: Eternity
+          </p>
+        </div>
       </div>
 
       {/* Scratch Layer */}
       <canvas
         ref={canvasRef}
         width={320}
-        height={160}
+        height={180}
         className="absolute inset-0 z-10 cursor-pointer touch-none w-full h-full"
       />
     </div>
