@@ -45,7 +45,7 @@ export function ScratchCard() {
     ctx.fillStyle = "#634415"; // Dark gold
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("RUB TO REVEAL!", canvas.width / 2, canvas.height / 2);
+    ctx.fillText("SCRATCH TO REVEAL!", canvas.width / 2, canvas.height / 2);
 
     let isDrawing = false;
 

@@ -270,7 +270,7 @@ export function Surprise({ onReplay }: SurpriseProps) {
               A Secret Surprise...
             </h2>
             <p className="text-xs md:text-sm text-muted-foreground mb-6 md:mb-8 font-medium">
-              Rub the card below to reveal my true feelings
+              Scratch the card below to reveal my true feelings
             </p>
 
             <div className="flex justify-center relative z-10">
