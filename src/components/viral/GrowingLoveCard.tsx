@@ -135,7 +135,7 @@ function StoryCard() {
               </div>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs font-bold text-zinc-900 leading-none">
+              <span className="text-xs font-bold text-white leading-none">
                 manoj_love_divya
               </span>
               <span className="text-[10px] text-zinc-500 font-medium">
@@ -168,14 +168,17 @@ function StoryCard() {
           )}
         </AnimatePresence>
 
-        {/* The Rose Video */}
+        {/* The Love Reel Video */}
         <div className="relative z-10 flex justify-center items-center">
           <video
-            src="/music/Rose_Blooming_Animation_Generation.mp4"
+            src="/music/Ghibli_Love_Reel_Generation.mp4"
             autoPlay
             loop
             muted
             playsInline
+            onLoadedMetadata={(e) => {
+              e.currentTarget.currentTime = 0.01;
+            }}
             className="w-[200px] sm:w-[280px] md:w-[320px] h-auto object-contain drop-shadow-2xl mix-blend-multiply"
           />
         </div>

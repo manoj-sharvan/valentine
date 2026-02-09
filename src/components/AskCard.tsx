@@ -101,10 +101,10 @@ export function AskCard({ onSuccess }: AskCardProps) {
               whileTap={{ scale: 0.98 }}
               style={{ scale: yesScale }}
               onClick={handleYesClick}
-              className="relative group w-full"
+              className="relative group w-full cursor-pointer"
             >
               <div className="absolute -inset-1 bg-gradient-to-r from-pink-600 to-rose-500 rounded-full blur opacity-40 group-hover:opacity-60 transition duration-1000 group-hover:duration-200 animate-pulse" />
-              <div className="relative bg-pink-600 text-white font-bold py-4 rounded-full shadow-md text-lg tracking-wide flex items-center justify-center gap-2">
+              <div className="relative bg-pink-600 text-white font-bold py-4 rounded-full shadow-md text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
                 YES 💖
               </div>
             </motion.button>
@@ -116,7 +116,7 @@ export function AskCard({ onSuccess }: AskCardProps) {
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
                 onMouseEnter={handleNoHover}
                 onClick={handleNoHover}
-                className="text-neutral-500 font-medium py-2 px-6 rounded-full hover:bg-neutral-100 transition-colors text-sm"
+                className="text-neutral-500 font-medium py-2 px-6 rounded-full hover:bg-neutral-100 transition-colors text-sm cursor-pointer"
               >
                 {getNoText()}
               </motion.button>
