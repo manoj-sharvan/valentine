@@ -19,9 +19,11 @@ export function Rose() {
       0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500,
     ];
 
-    stageDelays.forEach((delay, index) => {
-      setTimeout(() => setAnimationStage(index), delay);
-    });
+    const timers = stageDelays.map((delay, index) =>
+      setTimeout(() => setAnimationStage(index), delay),
+    );
+
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   // --- Animation Variants ---
@@ -126,7 +128,7 @@ export function Rose() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 relative overflow-hidden min-h-[500px] w-full max-w-[400px] mx-auto bg-white rounded-[3rem] border border-rose-100/50 shadow-[0_20px_50px_rgba(251,113,133,0.1)]">
+    <div className="w-full max-w-sm min-h-[520px] flex flex-col items-center justify-between rounded-[3rem] bg-white shadow-xl relative overflow-hidden p-4 mx-auto border border-rose-100/50">
       {/* Dynamic Background */}
       <AnimatePresence>
         {animationStage >= 9 && (
@@ -138,45 +140,16 @@ export function Rose() {
         )}
       </AnimatePresence>
 
-      {/* Floating Particles */}
-      <AnimatePresence>
-        {animationStage >= 9 && (
-          <div className="absolute inset-0 pointer-events-none z-20">
-            {[...Array(15)].map((_, i) => (
-              <motion.div
-                key={i}
-                initial={{
-                  x: (Math.random() - 0.5) * 300,
-                  y: 150,
-                  opacity: 0,
-                  scale: 0,
-                }}
-                animate={{
-                  y: -250,
-                  opacity: [0, 0.6, 0],
-                  scale: [0, 1, 0],
-                  x: (Math.random() - 0.5) * 300 + Math.sin(i) * 40,
-                }}
-                transition={{
-                  duration: 7 + Math.random() * 5,
-                  repeat: Infinity,
-                  delay: i * 0.4,
-                }}
-                className="absolute left-1/2 top-1/2 w-1 h-1 bg-amber-300 rounded-full blur-[0.4px]"
-              />
-            ))}
-          </div>
-        )}
-      </AnimatePresence>
+      {/* Floating Particles removed for visual clarity */}
 
-      <div className="relative z-10 w-full flex justify-center">
+      <div className="relative z-10 flex justify-center mt-2 w-full">
         <motion.svg
-          width="260"
-          height="320"
+          width="180"
+          height="auto"
           viewBox="0 0 120 180"
           initial="hidden"
           animate="visible"
-          className="overflow-visible"
+          className="w-[180px] sm:w-[210px] h-auto overflow-visible"
         >
           <defs>
             <linearGradient
@@ -362,10 +335,6 @@ export function Rose() {
                   stroke={animationStage >= 8 ? "#881337" : "#52525b"}
                   strokeWidth="1.2"
                   strokeLinecap="round"
-                  animate={animationStage >= 9 ? { rotate: 360 } : {}}
-                  transition={{
-                    rotate: { duration: 15, repeat: Infinity, ease: "linear" },
-                  }}
                 />
               ))}
             </g>
@@ -392,27 +361,6 @@ export function Rose() {
             </g>
           )}
         </motion.svg>
-
-        {/* Floating Hearts Polish */}
-        <div className="absolute inset-0 pointer-events-none">
-          <AnimatePresence>
-            {animationStage >= 7 && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0, y: 50 }}
-                animate={{
-                  opacity: [0, 0.4, 0],
-                  scale: [0.5, 1.5, 1],
-                  y: -180,
-                  x: [0, 30, -30, 0],
-                }}
-                transition={{ duration: 5, repeat: Infinity }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2"
-              >
-                <Heart className="text-rose-400 fill-rose-300/20" size={40} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
       </div>
 
       {/* Narrative Section */}
@@ -420,9 +368,9 @@ export function Rose() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 1 }}
-        className="mt-6 text-center z-10"
+        className="mt-3 text-center z-10 px-2"
       >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-100 mb-4 shadow-sm">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-100 mb-3 shadow-sm">
           <div className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse" />
           <span className="text-[10px] uppercase tracking-[0.25em] font-bold text-rose-500">
             {animationStage < 9
@@ -444,7 +392,7 @@ export function Rose() {
           </span>
         </h2>
 
-        <p className="text-zinc-500 text-xs font-medium leading-relaxed max-w-[240px] mx-auto opacity-80">
+        <p className="text-zinc-500 text-xs font-medium leading-snug max-w-[240px] mx-auto opacity-80">
           Celebrating{" "}
           <span className="text-rose-600 font-bold">{years} years</span> of a
           love that blooms brighter with every passing second.
@@ -469,13 +417,15 @@ export function Rose() {
       </motion.div>
 
       {/* Progress Track (Elegant) */}
-      <div className="absolute bottom-0 left-0 w-full h-1.5 bg-zinc-50/80">
-        <motion.div
-          className="h-full bg-gradient-to-r from-rose-200 via-rose-400 to-rose-600"
-          initial={{ width: "0%" }}
-          animate={{ width: `${(animationStage / 9) * 100}%` }}
-          transition={{ duration: 0.8, ease: "circOut" }}
-        />
+      <div className="overflow-hidden rounded-b-[3rem] mt-4 w-full">
+        <div className="w-full h-1.5 bg-zinc-50">
+          <motion.div
+            className="h-full bg-gradient-to-r from-rose-200 via-rose-400 to-rose-600"
+            initial={{ width: "0%" }}
+            animate={{ width: `${(animationStage / 9) * 100}%` }}
+            transition={{ duration: 0.8, ease: "circOut" }}
+          />
+        </div>
       </div>
     </div>
   );

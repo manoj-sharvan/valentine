@@ -13,6 +13,8 @@ interface LoveJourneyProps {
 
 export default function LoveJourney({ initialPhotos }: LoveJourneyProps) {
   const [likes, setLikes] = useState<Record<string, boolean>>({});
+  const [bursts, setBursts] = useState<Record<string, boolean>>({});
+  const lastTaps = useRef<Record<string, number>>({});
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const toggleLike = (id: string) => {
@@ -32,6 +34,23 @@ export default function LoveJourney({ initialPhotos }: LoveJourneyProps) {
       navigator.clipboard.writeText(window.location.href);
       alert("Link copied!");
     }
+  };
+
+  const handleTap = (id: string) => {
+    const now = Date.now();
+    const DOUBLE_TAP_DELAY = 300;
+    const lastTap = lastTaps.current[id] || 0;
+
+    if (now - lastTap < DOUBLE_TAP_DELAY) {
+      if (!likes[id]) {
+        toggleLike(id);
+      }
+      setBursts((prev) => ({ ...prev, [id]: true }));
+      setTimeout(() => {
+        setBursts((prev) => ({ ...prev, [id]: false }));
+      }, 800);
+    }
+    lastTaps.current[id] = now;
   };
 
   return (
@@ -64,7 +83,10 @@ export default function LoveJourney({ initialPhotos }: LoveJourneyProps) {
               transition={{ delay: index * 0.1 }}
               className="min-w-[85vw] md:min-w-0 snap-center"
             >
-              <div className="group relative rounded-xl overflow-hidden bg-pink-50/50 shadow-sm border border-pink-100 hover:shadow-md transition-all duration-500 aspect-[3/4] flex items-center justify-center">
+              <motion.div
+                onTap={() => handleTap(photo.id)}
+                className="group relative rounded-xl overflow-hidden bg-pink-50/50 shadow-sm border border-pink-100 hover:shadow-md transition-all duration-500 aspect-[3/4] flex items-center justify-center cursor-pointer select-none"
+              >
                 {/* Photo */}
                 <Image
                   src={photo.url}
@@ -73,6 +95,26 @@ export default function LoveJourney({ initialPhotos }: LoveJourneyProps) {
                   className="object-contain md:object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
+
+                {/* Heart Burst Overlay */}
+                <AnimatePresence>
+                  {bursts[photo.id] && (
+                    <motion.div
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1.5, opacity: 1 }}
+                      exit={{ scale: 0, opacity: 0 }}
+                      transition={{
+                        duration: 0.5,
+                        type: "spring",
+                        stiffness: 200,
+                        damping: 20,
+                      }}
+                      className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none"
+                    >
+                      <Heart className="w-24 h-24 text-white fill-white drop-shadow-xl" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 {/* Floating Pills (Date & Location) */}
                 <div className="absolute top-4 inset-x-4 z-20 flex justify-between pointer-events-none">
@@ -115,18 +157,6 @@ export default function LoveJourney({ initialPhotos }: LoveJourneyProps) {
                               : "text-white/80 hover:text-white",
                           )}
                         />
-                        <AnimatePresence>
-                          {likes[photo.id] && (
-                            <motion.span
-                              initial={{ opacity: 0, scale: 0.5, y: 0 }}
-                              animate={{ opacity: 1, scale: 1.5, y: -40 }}
-                              exit={{ opacity: 0 }}
-                              className="absolute inset-0 pointer-events-none text-rose-500 text-xl"
-                            >
-                              ❤️
-                            </motion.span>
-                          )}
-                        </AnimatePresence>
                       </button>
                       <button
                         onClick={() => handleShare(photo)}
@@ -140,7 +170,7 @@ export default function LoveJourney({ initialPhotos }: LoveJourneyProps) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
           ))}
         </div>

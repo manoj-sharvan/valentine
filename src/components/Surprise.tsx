@@ -8,7 +8,7 @@ import { CompatibilityMeter } from "./viral/CompatibilityMeter";
 import { PhotoFrame } from "./viral/PhotoFrame";
 import { ScratchCard } from "./viral/ScratchCard";
 import { MemoryReel } from "./viral/MemoryReel";
-import { Rose } from "./viral/Rose";
+import { GrowingLoveCard } from "./viral/GrowingLoveCard";
 import { MemoryGrid } from "./viral/MemoryGrid";
 import LoveJourney from "./viral/LoveJourney";
 import {
@@ -191,7 +191,7 @@ export function Surprise({ onReplay }: SurpriseProps) {
                 </h3>
               </div>
               <div className="flex items-center justify-center">
-                <Rose />
+                <GrowingLoveCard />
               </div>
             </motion.div>
 
@@ -328,7 +328,7 @@ export function Surprise({ onReplay }: SurpriseProps) {
               className="group-hover:scale-110 transition-transform"
             />
             <span className="text-[10px] font-bold uppercase tracking-wider mt-1">
-              Capture
+              Celebrate
             </span>
           </button>
         </div>
